@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aplikasi Pengisian Formulir 3 KK 1 &amp; 3a KK 2 — BPJS Ketenagakerjaan</title>
+  <title>Aplikasi Berkas Formulir Klaim JKK - BPJS Ketenagakerjaan</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -24,6 +24,26 @@
       font-size: 9.5px;
       line-height: 1.32;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .sheet-scale-wrap {
+      display: block;
+      position: relative;
+      width: 100%;
+      flex: 0 0 auto;
+      overflow: hidden;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .sheet-scale-inner {
+      width: 794px;
+      min-width: 794px;
+      transform-origin: top left;
+      margin: 0 auto;
+    }
+    .sheet-scale-inner > .form-sheet {
+      width: 794px !important;
+      max-width: 794px !important;
     }
 
     .form-frame {
@@ -174,8 +194,8 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <h1 id="header-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Formulir 3 KK 1 — BPJS Ketenagakerjaan</h1>
-          <p id="header-subtitle" class="text-xs text-slate-500 truncate">Laporan Kasus Kecelakaan Kerja Tahap I (Batas lapor 2 x 24 jam)</p>
+          <h1 id="header-title" class="text-sm sm:text-base font-bold text-slate-900 truncate">Aplikasi Berkas Formulir Klaim JKK - BPJS Ketenagakerjaan</h1>
+          <p id="header-subtitle" class="text-xs text-slate-500 truncate">Laporan Kasus Kecelakaan Kerja (Batas Lapor 2 x 24 Jam)</p>
         </div>
       </div>
 
@@ -643,6 +663,7 @@
             <input id="ttd_jabatan" type="text" placeholder="Contoh: Manager HRD" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500 outline-none" />
           </div>
         </div>
+      </div>
       </div>
 
       <!-- Editor Formulir 3a KK 2 (Tahap II) -->
@@ -1378,7 +1399,7 @@
     <!-- Screen 2: Full-width 5-Page Preview (shown after clicking Selesai) -->
     <section id="preview-pane" class="hidden max-w-[860px] mx-auto">
       <div>
-        <div class="no-print bg-white border border-slate-200 rounded-xl shadow-sm p-3 mb-5 flex flex-wrap items-center justify-between gap-2.5 sticky top-[116px] z-20">
+        <div class="no-print bg-white border border-slate-200 rounded-xl shadow-sm p-3 mb-5 flex flex-wrap items-center justify-between gap-2.5 sticky top-0 sm:top-[116px] z-20">
           <button id="btn-back-to-input" type="button" class="px-3.5 py-2 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12" />
@@ -1403,7 +1424,7 @@
           </div>
         </div>
 
-        <div class="overflow-x-auto pb-8 preview-all-stack">
+        <div id="preview-scale-container" class="pb-8 preview-all-stack">
           <div class="no-print text-center text-xs font-bold text-slate-500 uppercase tracking-wider -mb-4">Halaman 1 dari 6 — Formulir 3 KK 1 (Tahap I)</div>
           <div id="printable-form" class="form-sheet mx-auto w-full max-w-[794px] border border-slate-300 p-5 sm:p-7">
             <div class="form-frame">
@@ -2287,6 +2308,17 @@
     </section>
 
   </main>
+
+  <footer class="no-print mt-auto border-t border-slate-200 bg-white">
+    <div class="max-w-[1040px] mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="text-center sm:text-left">
+        Aplikasi Berkas Formulir Klaim JKK - BPJS Ketenagakerjaan
+      </div>
+      <div class="text-center sm:text-right">
+        Developed by <span class="font-semibold text-slate-700">Muhammad Arya Putra Perdana</span> &copy; 2026
+      </div>
+    </div>
+  </footer>
 
   <!-- Settings Modal (Default Pemberi Kerja & Penandatangan Surat Pernyataan) -->
   <div id="settings-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
@@ -3205,8 +3237,8 @@
       document.getElementById('form-tab-ab').className = isAB ? activeTabCls : inactiveTabCls;
 
       if (isKK1) {
-        document.getElementById('header-title').textContent = 'Formulir 3 KK 1 — BPJS Ketenagakerjaan';
-        document.getElementById('header-subtitle').textContent = 'Laporan Kasus Kecelakaan Kerja Tahap I (Batas lapor 2 x 24 jam)';
+        document.getElementById('header-title').textContent = 'Aplikasi Berkas Formulir Klaim JKK - BPJS Ketenagakerjaan';
+        document.getElementById('header-subtitle').textContent = 'Laporan Kasus Kecelakaan Kerja (Batas Lapor 2 x 24 Jam)';
         updateProgressAndDeadline();
       } else if (isKK2) {
         document.getElementById('header-title').textContent = 'Formulir 3a KK 2 — BPJS Ketenagakerjaan';
@@ -4088,7 +4120,6 @@
         inp.addEventListener('input', () => {
           const i = Number(inp.getAttribute('data-ab-name'));
           stateAB.ab_rows[i].nama = inp.value;
-          stateAB.ab_rows[i].days = ['MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK'];
           saveStateAB();
           renderPreviewAB();
         });
@@ -4141,7 +4172,7 @@
         return `
           <tr>
             <td style="border: 1px solid #000000; padding: 6px 3px; text-align: center; font-weight: 700;">${idx + 1}</td>
-            <td style="border: 1px solid #000000; padding: 6px 6px; text-align: center; font-weight: 700;">${escapeHtmlKR(row.nama) || '&nbsp;'}</td>
+            <td style="border: 1px solid #000000; padding: 6px 6px; text-align: center; font-weight: 700;">${escapeHtmlKR(String(row.nama || '').trim().toUpperCase()) || '&nbsp;'}</td>
             ${dayCells}
           </tr>`;
       }).join('');
@@ -4175,6 +4206,8 @@
         saveStateAB();
         renderRowsEditorAB();
         renderPreviewAB();
+        const inputs = document.querySelectorAll('#ab-rows-editor [data-ab-name]');
+        if (inputs.length) inputs[inputs.length - 1].focus();
       });
 
       document.getElementById('form-tab-ab').addEventListener('click', () => switchFormTab('ab'));
@@ -4293,7 +4326,7 @@
     let previewAllMode = false;
 
     function updatePreviewVisibility() {
-      const container = document.querySelector('#preview-pane .overflow-x-auto');
+      const container = document.getElementById('preview-scale-container');
       if (previewAllMode) {
         if (container) container.classList.add('preview-all-stack');
         BUNDLE_FORM_IDS.forEach(id => {
@@ -4322,36 +4355,66 @@
       if (btnAll) btnAll.className = previewAllMode ? onCls : offCls;
     }
 
+    const _abLastSyncedBySlot = { ps: '', s1: '', s2: '', s3: '' };
     function syncSaksiToAbsensi() {
-      const targetNames = [];
-      const peserta = String(state.ps_nama || '').trim().toUpperCase();
-      if (peserta) targetNames.push(peserta);
-      [stateKR.kr_saksi_1, stateKR.kr_saksi_2, stateKR.kr_saksi_3].forEach(s => {
-        const name = String(s || '').trim().toUpperCase();
-        if (name && !targetNames.includes(name)) targetNames.push(name);
-      });
-      if (!targetNames.length) return;
-
+      const slots = [
+        { key: 'ps', val: String(state.ps_nama || '').trim().toUpperCase() },
+        { key: 's1', val: String(stateKR.kr_saksi_1 || '').trim().toUpperCase() },
+        { key: 's2', val: String(stateKR.kr_saksi_2 || '').trim().toUpperCase() },
+        { key: 's3', val: String(stateKR.kr_saksi_3 || '').trim().toUpperCase() }
+      ];
       if (!Array.isArray(stateAB.ab_rows)) stateAB.ab_rows = [];
 
-      targetNames.forEach((name, idx) => {
-        const existingIdx = stateAB.ab_rows.findIndex(r => String(r.nama || '').trim().toUpperCase() === name);
-        if (existingIdx >= 0) return;
+      const seenTarget = new Set();
+      let insertCursor = 0;
 
-        // If row at target index is blank, fill it directly
-        if (stateAB.ab_rows[idx] && !String(stateAB.ab_rows[idx].nama || '').trim()) {
-          stateAB.ab_rows[idx].nama = name;
+      slots.forEach(({ key, val }) => {
+        const prev = _abLastSyncedBySlot[key];
+        if (!val) {
+          _abLastSyncedBySlot[key] = '';
+          return;
+        }
+        if (seenTarget.has(val)) {
+          _abLastSyncedBySlot[key] = val;
+          return;
+        }
+        seenTarget.add(val);
+
+        // If this exact name already exists, keep it
+        const exactIdx = stateAB.ab_rows.findIndex(r => String(r.nama || '').trim().toUpperCase() === val);
+        if (exactIdx >= 0) {
+          _abLastSyncedBySlot[key] = val;
+          insertCursor = Math.max(insertCursor, exactIdx + 1);
+          return;
+        }
+
+        // If previous value from this same slot exists, update it in place (no duplicate!)
+        if (prev) {
+          const prevIdx = stateAB.ab_rows.findIndex(r => String(r.nama || '').trim().toUpperCase() === prev);
+          if (prevIdx >= 0) {
+            stateAB.ab_rows[prevIdx].nama = val;
+            _abLastSyncedBySlot[key] = val;
+            insertCursor = Math.max(insertCursor, prevIdx + 1);
+            return;
+          }
+        }
+
+        // Otherwise fill a blank row at insertCursor or insert a new row
+        if (stateAB.ab_rows[insertCursor] && !String(stateAB.ab_rows[insertCursor].nama || '').trim()) {
+          stateAB.ab_rows[insertCursor].nama = val;
         } else {
-          // Insert right after previous synced names so participant + witnesses stay at the top
-          stateAB.ab_rows.splice(idx, 0, {
-            nama: name,
+          stateAB.ab_rows.splice(insertCursor, 0, {
+            nama: val,
             days: ['MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK']
           });
         }
+        _abLastSyncedBySlot[key] = val;
+        insertCursor++;
       });
 
-      // Remove trailing completely empty rows if we now have real synced names
-      stateAB.ab_rows = stateAB.ab_rows.filter((r, i) => String(r.nama || '').trim() !== '' || i === 0);
+      if (!stateAB.ab_rows.length) {
+        stateAB.ab_rows.push({ nama: '', days: ['MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK', 'MASUK'] });
+      }
 
       saveStateAB();
       if (typeof saveStateSP === 'function') saveStateSP();
@@ -4407,8 +4470,7 @@
       if (state.ttd_nama) stateKR.kr_ttd_nama = state.ttd_nama;
       if (state.ttd_jabatan) stateKR.kr_ttd_jabatan = state.ttd_jabatan;
 
-      // 4. Sync Absensi with participant name + saksi-saksi
-      syncSaksiToAbsensi();
+      // 4. Sync Absensi signer/company only (participant & witness names sync on 'change' / preview, never mid-typing!)
       if (state.ttd_nama) stateAB.ab_ttd_nama = state.ttd_nama;
       if (state.ttd_jabatan) stateAB.ab_ttd_jabatan = state.ttd_jabatan;
       if (state.pk_nama) {
@@ -4551,7 +4613,10 @@
       syncInputsKK2();
       syncInputsSP();
       syncInputsKR();
-      syncInputsAB();
+      const abEditorEl = document.getElementById('ab-rows-editor');
+      if (!abEditorEl || !abEditorEl.contains(document.activeElement)) {
+        syncInputsAB();
+      }
     }
 
     function saveAllStates() {
@@ -4773,6 +4838,12 @@
         stateSP = { ...SAMPLE_STATE_SP };
         stateKR = { ...SAMPLE_STATE_KR };
         stateAB = cloneStateAB(SAMPLE_STATE_AB);
+        if (typeof _abLastSyncedBySlot === 'object' && _abLastSyncedBySlot) {
+          _abLastSyncedBySlot.ps = '';
+          _abLastSyncedBySlot.s1 = '';
+          _abLastSyncedBySlot.s2 = '';
+          _abLastSyncedBySlot.s3 = '';
+        }
         // Keep company profile, kop, logo & witnesses coherent across all 6 sample pages
         applyCompanyTemplate(activeCompany, false);
         syncSaksiToAbsensi();
@@ -4791,6 +4862,12 @@
         stateKR = { ...DEFAULT_STATE_KR };
         stateAB = cloneStateAB(DEFAULT_STATE_AB);
         stateLAMP = { ...DEFAULT_STATE_LAMP };
+        if (typeof _abLastSyncedBySlot === 'object' && _abLastSyncedBySlot) {
+          _abLastSyncedBySlot.ps = '';
+          _abLastSyncedBySlot.s1 = '';
+          _abLastSyncedBySlot.s2 = '';
+          _abLastSyncedBySlot.s3 = '';
+        }
         if (appSettings && appSettings.cfg_auto_apply) {
           applySettingsToForms(true);
         }
@@ -4904,15 +4981,11 @@
       }
     }
 
-    ['kr_saksi_1', 'kr_saksi_2', 'kr_saksi_3'].forEach(id => {
+    ['ps_nama', 'kr_saksi_1', 'kr_saksi_2', 'kr_saksi_3'].forEach(id => {
       const el = document.getElementById(id);
       if (!el) return;
-      let t = null;
-      el.addEventListener('input', () => {
-        clearTimeout(t);
-        t = setTimeout(() => {
-          syncSaksiToAbsensi();
-        }, 250);
+      el.addEventListener('change', () => {
+        syncSaksiToAbsensi();
       });
     });
 
@@ -4922,7 +4995,10 @@
     });
     document.getElementById('btn-back-to-input').addEventListener('click', () => setWorkflowStep('input'));
     document.getElementById('step-btn-input').addEventListener('click', () => setWorkflowStep('input'));
-    document.getElementById('step-btn-preview').addEventListener('click', () => setWorkflowStep('preview'));
+    document.getElementById('step-btn-preview').addEventListener('click', () => {
+      syncSaksiToAbsensi();
+      setWorkflowStep('preview');
+    });
 
     document.getElementById('btn-download-pdf-pv').addEventListener('click', () => {
       downloadCombinedPDF();
@@ -5244,6 +5320,98 @@
         e.target.classList.add('hidden');
       }
     });
+
+    // ============================================================
+    // PROPORTIONAL A4 AUTO-SCALE FOR MOBILE PREVIEW
+    // Desktop (>= 794px): scale = 1 (unchanged)
+    // Mobile (< 794px): scales each A4 sheet cleanly like a PDF viewer
+    // ============================================================
+    function initMobilePreviewScaler() {
+      BUNDLE_FORM_IDS.forEach(id => {
+        const sheet = document.getElementById(id);
+        if (!sheet || !sheet.parentElement) return;
+        if (sheet.parentElement.classList.contains('sheet-scale-inner')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'sheet-scale-wrap';
+        const inner = document.createElement('div');
+        inner.className = 'sheet-scale-inner';
+        sheet.parentElement.insertBefore(wrap, sheet);
+        inner.appendChild(sheet);
+        wrap.appendChild(inner);
+      });
+    }
+
+    function scalePreviewSheets() {
+      const container = document.getElementById('preview-scale-container');
+      const previewPane = document.getElementById('preview-pane');
+      if (!container || !previewPane || previewPane.classList.contains('hidden')) return;
+      const availW = Math.max(260, container.clientWidth || (window.innerWidth - 32));
+      const scale = Math.min(1, availW / 794);
+      const scaledW = Math.floor(794 * scale);
+      container.querySelectorAll('.sheet-scale-wrap').forEach(wrap => {
+        const inner = wrap.querySelector('.sheet-scale-inner');
+        if (!inner) return;
+        const sheet = inner.firstElementChild;
+        if (scale >= 0.999) {
+          inner.style.transform = '';
+          inner.style.position = '';
+          inner.style.left = '';
+          inner.style.top = '';
+          wrap.style.width = '100%';
+          wrap.style.height = '';
+          wrap.style.minHeight = '';
+        } else {
+          // Reset before measuring true unscaled A4 height
+          wrap.style.height = 'auto';
+          wrap.style.minHeight = '0px';
+          inner.style.transform = '';
+          const rawH = Math.max(
+            sheet ? sheet.scrollHeight : 0,
+            sheet ? sheet.offsetHeight : 0,
+            inner.scrollHeight || 0,
+            1120
+          );
+          const scaledH = Math.ceil(rawH * scale);
+          wrap.style.width = `${scaledW}px`;
+          wrap.style.height = `${scaledH}px`;
+          wrap.style.minHeight = `${scaledH}px`;
+          inner.style.position = 'absolute';
+          inner.style.top = '0px';
+          inner.style.left = '0px';
+          inner.style.transformOrigin = 'top left';
+          inner.style.transform = `scale(${scale})`;
+        }
+      });
+    }
+
+    initMobilePreviewScaler();
+
+    let _scaleTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(_scaleTimer);
+      _scaleTimer = setTimeout(scalePreviewSheets, 80);
+    });
+    window.addEventListener('orientationchange', () => {
+      setTimeout(scalePreviewSheets, 150);
+    });
+
+    // Re-scale whenever entering Preview step or re-rendering previews
+    const _origSetWorkflowStep = setWorkflowStep;
+    setWorkflowStep = function (step) {
+      _origSetWorkflowStep(step);
+      if (step === 'preview') {
+        scalePreviewSheets();
+        requestAnimationFrame(() => requestAnimationFrame(scalePreviewSheets));
+        setTimeout(scalePreviewSheets, 150);
+        setTimeout(scalePreviewSheets, 450);
+      }
+    };
+    window.addEventListener('load', scalePreviewSheets);
+    const _origRenderAllPreviews = renderAllPreviews;
+    renderAllPreviews = function () {
+      _origRenderAllPreviews();
+      requestAnimationFrame(scalePreviewSheets);
+    };
 
     // Always start on Step 1 (clean full-width input form)
     previewAllMode = true;
