@@ -2927,10 +2927,11 @@
           let imgW = clone.offsetWidth || 794;
           let imgH = clone.offsetHeight || 1123;
 
-          if (window.htmlToImage && typeof window.htmlToImage.toPng === 'function') {
+          if (window.htmlToImage && typeof window.htmlToImage.toJpeg === 'function') {
             try {
-              imgData = await window.htmlToImage.toPng(clone, {
-                pixelRatio: 3,
+              imgData = await window.htmlToImage.toJpeg(clone, {
+                pixelRatio: 2,
+                quality: 0.88,
                 backgroundColor: '#ffffff',
                 skipFonts: true,
                 width: imgW,
@@ -2943,13 +2944,13 @@
 
           if (!imgData && typeof window.html2canvas === 'function') {
             const canvas = await window.html2canvas(clone, {
-              scale: 3,
+              scale: 2,
               useCORS: true,
               backgroundColor: '#ffffff',
               width: 794,
               windowWidth: 1024
             });
-            imgData = canvas.toDataURL('image/png');
+            imgData = canvas.toDataURL('image/jpeg', 0.88);
             imgW = canvas.width;
             imgH = canvas.height;
           }
@@ -2969,7 +2970,7 @@
           const x = (pageW - renderW) / 2;
           const y = margin;
 
-          pdf.addImage(imgData, 'PNG', x, y, renderW, renderH);
+          pdf.addImage(imgData, 'JPEG', x, y, renderW, renderH);
           const namaPeserta = (activeForm === 'kk2' ? state2.kk2_ps_nama : (activeForm === 'sp' ? stateSP.sp_ps_nama : (activeForm === 'kr' ? stateKR.kr_ps_nama : (activeForm === 'ab' ? (stateAB.ab_tgl_mulai || 'karyawan') : state.ps_nama)))) || 'peserta';
           const safeName = namaPeserta.toLowerCase().replace(/[^a-z0-9]+/g, '_');
           const prefix = activeForm === 'kk2' ? 'Formulir_3a_KK_2' : (activeForm === 'sp' ? 'Surat_Pernyataan' : (activeForm === 'kr' ? 'Kronologi_Kejadian' : (activeForm === 'ab' ? 'Absensi' : 'Formulir_3_KK_1')));
@@ -4719,10 +4720,11 @@
           let imgW = clone.offsetWidth || 794;
           let imgH = clone.offsetHeight || 1123;
 
-          if (window.htmlToImage && typeof window.htmlToImage.toPng === 'function') {
+          if (window.htmlToImage && typeof window.htmlToImage.toJpeg === 'function') {
             try {
-              imgData = await window.htmlToImage.toPng(clone, {
-                pixelRatio: 3,
+              imgData = await window.htmlToImage.toJpeg(clone, {
+                pixelRatio: 2,
+                quality: 0.88,
                 backgroundColor: '#ffffff',
                 skipFonts: true,
                 width: imgW,
@@ -4735,13 +4737,13 @@
 
           if (!imgData && typeof window.html2canvas === 'function') {
             const canvas = await window.html2canvas(clone, {
-              scale: 3,
+              scale: 2,
               useCORS: true,
               backgroundColor: '#ffffff',
               width: 794,
               windowWidth: 1024
             });
-            imgData = canvas.toDataURL('image/png');
+            imgData = canvas.toDataURL('image/jpeg', 0.88);
             imgW = canvas.width;
             imgH = canvas.height;
           }
@@ -4754,7 +4756,7 @@
           const renderH = imgH * ratio;
           const x = (pageW - renderW) / 2;
           const y = margin;
-          pdf.addImage(imgData, 'PNG', x, y, renderW, renderH);
+          pdf.addImage(imgData, 'JPEG', x, y, renderW, renderH);
         }
 
         const namaPeserta = (state.ps_nama || state2.kk2_ps_nama || stateSP.sp_ps_nama || stateKR.kr_ps_nama || 'peserta');
